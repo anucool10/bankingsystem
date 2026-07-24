@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Anu's Bank UI</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f9; }
+        .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        input, button { padding: 8px; margin: 5px 0; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        button:hover { background: #0056b3; }
+        pre { background: #eee; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to Anu's Bank 🚀</h1>
+
+    <div class="card">
+        <h3>Check Account Statement</h3>
+        <input type="number" id="accountId" placeholder="Enter Account ID">
+        <button onclick="getStatement()">Load Statement</button>
+        <pre id="output">Statement data will appear here...</pre>
+    </div>
+
+<script>
+    async function getStatement() {
+        const id = document.getElementById('accountId').value;
+        const output = document.getElementById('output');
+        
+        if (!id) {
+            output.innerText = "Please enter an account ID!";
+            return;
+        }
+
+        try {
+            const response = await fetch(`http://localhost:8080/accounts/${id}/statement`);
+            if (!response.ok) throw new Error("Account not found or error occurred");
+            
+            const data = await response.json();
+            output.innerText = JSON.stringify(data, null, 2);
+        } catch (error) {
+            output.innerText = "Error: " + error.message;
+        }
+    }
+</script>
+
+</body>
+</html>
